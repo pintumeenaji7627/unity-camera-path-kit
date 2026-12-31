@@ -1,0 +1,67 @@
+name: Validate Repository
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check required files and docs exist
+        run: |
+          for file in \
+            LICENSE \
+            README.md \
+            CONTRIBUTING.md \
+            CHANGELOG.md \
+            package.json \
+            docs/architecture.md \
+            docs/json-schema.md \
+            samples/example-camera-path.json \
+            Runtime/UnityCameraPathKit.Runtime.asmdef \
+            Editor/UnityCameraPathKit.Editor.asmdef; do
+            if [ ! -f "$file" ]; then
+              echo "Missing required file: $file"
+              exit 1
+            fi
+          done
+          echo "All required files exist."
+
+      - name: Validate sample JSON schema and package.json
+        run: |
+          python3 - <<'PY'
+          import json
+
+          with open("package.json", "r", encoding="utf-8") as f:
+              pkg = json.load(f)
+          for field in ("name", "version", "unity", "license"):
+              assert field in pkg and pkg[field], f"Missing package.json field: {field}"
+
+          with open("samples/example-camera-path.json", "r", encoding="utf-8") as f:
+              data = json.load(f)
+
+          required = (
+              "schemaVersion",
+              "pathName",
+              "coordinateSystem",
+              "interpolation",
+              "sampleRateHz",
+              "duration",
+              "keyframes",
+          )
+          for field in required:
+              assert field in data, f"Missing top-level field: {field}"
+
+          assert isinstance(data["keyframes"], list) and len(data["keyframes"]) > 0, "keyframes must be a non-empty list"
+          for idx, kf in enumerate(data["keyframes"]):
+              for field in ("time", "position", "rotation", "fieldOfView"):
+                  assert field in kf, f"Missing keyframe[{idx}] field: {field}"
+
+          print(f"Validated sample JSON ({len(data['keyframes'])} keyframes) and package.json successfully.")
+          PY
