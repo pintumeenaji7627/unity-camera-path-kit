@@ -3,6 +3,17 @@
 A lightweight, dependency-free, open-source Unity utility for authoring camera keyframes/splines and exporting deterministic JSON camera path data.
 
 > **Scope & Assets:** Pure code and documentation only—no copyrighted assets, third-party SDKs, or proprietary dependencies.
+>
+> **Verification Status:** Repository files and sample JSON are validated automatically via GitHub Actions (`.github/workflows/validate.yml`). **Unity Editor compilation and runtime verification are still pending**—contributions testing against Unity 2021.3+ / Unity 6 are welcome.
+
+## Quickstart
+
+1. Add the package in Unity via **Window → Package Manager → + → Add package from git URL**:
+   ```text
+   https://github.com/pintumeenaji7627/unity-camera-path-kit.git
+   ```
+2. Attach `CameraPathAuthoring` to a GameObject and add ordered `CameraKeyframe` entries.
+3. Open **Tools → Camera Path Kit → JSON Exporter** and click **Export JSON...**.
 
 ## Problem
 
@@ -68,7 +79,26 @@ public class ExportExample : MonoBehaviour
 ```
 
 ### 3. Sample Output
-See [samples/example-camera-path.json](samples/example-camera-path.json).
+See [samples/example-camera-path.json](samples/example-camera-path.json):
+
+```json
+{
+  "schemaVersion": "1.0.0",
+  "pathName": "IntroDollyShot",
+  "coordinateSystem": "Unity_LeftHanded_YUp",
+  "interpolation": "CatmullRom",
+  "sampleRateHz": 0.0,
+  "duration": 4.0,
+  "keyframes": [
+    {
+      "time": 0.0,
+      "position": { "x": 0.0, "y": 2.0, "z": -10.0 },
+      "rotation": { "x": 0.0, "y": 0.0, "z": 0.0, "w": 1.0 },
+      "fieldOfView": 60.0
+    }
+  ]
+}
+```
 
 ## Roadmap
 
