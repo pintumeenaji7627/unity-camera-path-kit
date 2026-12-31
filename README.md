@@ -1,5 +1,9 @@
 # Unity Camera Path Kit
 
+[![Validate Repository](https://github.com/pintumeenaji7627/unity-camera-path-kit/actions/workflows/validate.yml/badge.svg)](https://github.com/pintumeenaji7627/unity-camera-path-kit/actions/workflows/validate.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/pintumeenaji7627/unity-camera-path-kit?label=Release)](https://github.com/pintumeenaji7627/unity-camera-path-kit/releases/tag/v0.1.0)
+
 A lightweight, dependency-free, open-source Unity utility for authoring camera keyframes/splines and exporting deterministic JSON camera path data.
 
 > **Scope & Assets:** Pure code and documentation only—no copyrighted assets, third-party SDKs, or proprietary dependencies.
@@ -42,8 +46,12 @@ unity-camera-path-kit/
 │   │   ├── bug_report.md
 │   │   └── feature_request.md
 │   └── PULL_REQUEST_TEMPLATE.md
+├── CHANGELOG.md
+├── CODE_OF_CONDUCT.md
 ├── CONTRIBUTING.md
 ├── LICENSE
+├── SECURITY.md
+├── .editorconfig
 ├── package.json
 └── README.md
 ```
@@ -70,7 +78,7 @@ public class ExportExample : MonoBehaviour
     [ContextMenu("Export Camera Path JSON")]
     public void Export()
     {
-        CameraPathData data = path.BuildExportData(sampleRateHz: 30f, useSpline: true);
+        CameraPathData data = path.BuildExportData(sampleRateHz: 30f, useSplineOverride: true);
         string outputPath = System.IO.Path.Combine(Application.dataPath, "camera-path.json");
         CameraPathJsonExporter.WriteToFile(data, outputPath, prettyPrint: true);
         Debug.Log($"Exported camera path to {outputPath}");
@@ -108,6 +116,11 @@ See [samples/example-camera-path.json](samples/example-camera-path.json):
 - [ ] Unit tests (Unity EditMode) for sampler accuracy and JSON round-tripping
 - [ ] Optional CLI/batchmode export helper for CI pipelines
 
-## License
+## Community & License
+
+- See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidelines.
+- See [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) for community standards.
+- See [SECURITY.md](SECURITY.md) for reporting security issues.
+- See [CHANGELOG.md](CHANGELOG.md) for release history.
 
 Released under the [MIT License](LICENSE).
