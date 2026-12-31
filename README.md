@@ -1,0 +1,83 @@
+# Unity Camera Path Kit
+
+A lightweight, dependency-free, open-source Unity utility for authoring camera keyframes/splines and exporting deterministic JSON camera path data.
+
+> **Scope & Assets:** Pure code and documentation only—no copyrighted assets, third-party SDKs, or proprietary dependencies.
+
+## Problem
+
+When moving camera animations between Unity, external DCC tools, web viewers, or custom playback pipelines, teams often write ad-hoc exporter scripts with inconsistent coordinate, FOV, and timing schemas. **Unity Camera Path Kit** provides a minimal, modular, well-documented JSON exporter that stays easy to inspect, version-control, and extend.
+
+## Architecture
+
+```text
+unity-camera-path-kit/
+├── Runtime/
+│   ├── UnityCameraPathKit.Runtime.asmdef
+│   ├── CameraPathModels.cs        # Serializable DTOs (CameraPathData, CameraKeyframe, Vec3/Quat)
+│   ├── CameraPathSampler.cs       # Linear & Catmull-Rom sampling along ordered keyframes
+│   ├── CameraPathJsonExporter.cs  # JsonUtility serialization, deserialization & file export
+│   └── CameraPathAuthoring.cs     # MonoBehaviour container + Scene gizmo visualization
+├── Editor/
+│   ├── UnityCameraPathKit.Editor.asmdef
+│   └── CameraPathExporterWindow.cs # Editor window to export paths directly to JSON
+├── docs/
+│   ├── architecture.md            # Module breakdown & extension points
+│   └── json-schema.md             # Output JSON format & Unity coordinate conventions
+├── samples/
+│   └── example-camera-path.json   # Sample exported payload
+├── .github/
+│   ├── ISSUE_TEMPLATE/
+│   │   ├── bug_report.md
+│   │   └── feature_request.md
+│   └── PULL_REQUEST_TEMPLATE.md
+├── CONTRIBUTING.md
+├── LICENSE
+├── package.json
+└── README.md
+```
+
+See [docs/architecture.md](docs/architecture.md) and [docs/json-schema.md](docs/json-schema.md) for full details.
+
+## Usage Example
+
+### 1. Author in the Unity Editor
+1. Add the `CameraPathAuthoring` component to an empty GameObject.
+2. Add ordered `CameraKeyframe` entries (time, position, rotation, field of view).
+3. Open **Tools → Camera Path Kit → JSON Exporter**.
+4. Select your authoring object, choose sampling mode (`KeyframesOnly` or `SampledSpline`), and click **Export JSON**.
+
+### 2. Export via C#
+```csharp
+using UnityCameraPathKit;
+using UnityEngine;
+
+public class ExportExample : MonoBehaviour
+{
+    public CameraPathAuthoring path;
+
+    [ContextMenu("Export Camera Path JSON")]
+    public void Export()
+    {
+        CameraPathData data = path.BuildExportData(sampleRateHz: 30f, useSpline: true);
+        string outputPath = System.IO.Path.Combine(Application.dataPath, "camera-path.json");
+        CameraPathJsonExporter.WriteToFile(data, outputPath, prettyPrint: true);
+        Debug.Log($"Exported camera path to {outputPath}");
+    }
+}
+```
+
+### 3. Sample Output
+See [samples/example-camera-path.json](samples/example-camera-path.json).
+
+## Roadmap
+
+- [ ] Right-handed coordinate conversion option (e.g., for Blender / glTF / Three.js)
+- [ ] Tangent-handle / cubic Bezier curve mode
+- [ ] Import helper to reconstruct `CameraPathAuthoring` keyframes from JSON
+- [ ] Unit tests (Unity EditMode) for sampler accuracy and JSON round-tripping
+- [ ] Optional CLI/batchmode export helper for CI pipelines
+
+## License
+
+Released under the [MIT License](LICENSE).

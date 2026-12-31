@@ -1,0 +1,16 @@
+{
+  "name": "com.pintumeenaji7627.unity-camera-path-kit",
+  "displayName": "Unity Camera Path Kit",
+  "version": "0.1.0",
+  "unity": "2021.3",
+  "description": "Lightweight, dependency-free camera spline and keyframe JSON exporter for Unity.",
+  "keywords": [
+    "camera",
+    "spline",
+    "keyframe",
+    "json",
+    "export",
+    "utility"
+  ],
+  "license": "MIT"
+}

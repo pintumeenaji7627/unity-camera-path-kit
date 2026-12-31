@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0.0",
+  "pathName": "IntroDollyShot",
+  "coordinateSystem": "Unity_LeftHanded_YUp",
+  "interpolation": "CatmullRom",
+  "sampleRateHz": 0.0,
+  "duration": 4.0,
+  "keyframes": [
+    {
+      "time": 0.0,
+      "position": { "x": 0.0, "y": 2.0, "z": -10.0 },
+      "rotation": { "x": 0.0, "y": 0.0, "z": 0.0, "w": 1.0 },
+      "fieldOfView": 60.0
+    },
+    {
+      "time": 2.0,
+      "position": { "x": 3.0, "y": 2.5, "z": -6.0 },
+      "rotation": { "x": 0.03, "y": -0.18, "z": 0.0, "w": 0.98 },
+      "fieldOfView": 55.0
+    },
+    {
+      "time": 4.0,
+      "position": { "x": 0.0, "y": 1.8, "z": -3.5 },
+      "rotation": { "x": 0.0, "y": 0.0, "z": 0.0, "w": 1.0 },
+      "fieldOfView": 50.0
+    }
+  ]
+}
